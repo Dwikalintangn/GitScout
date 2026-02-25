@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GitScout 🔎</title>
+    <link rel="icon" href="asset/img/icon.jpg" type="image/png" />
+    <link rel="stylesheet" href="asset/style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css"
+    />
+  </head>
+  <body
+    class="bg-gradient-to-br from-gray-50 to-gray-100 dark:from-slate-900 dark:to-slate-800 min-h-screen flex flex-col items-center py-8 transition-colors"
+  >
+    <div class="w-full max-w-3xl mx-auto px-4">
+      <!-- Header Section -->
+      <div class="flex justify-between items-center mb-12">
+        <h1 class="text-4xl font-bold text-center flex-grow">
+          Git<span class="text-blue-500">Scout</span> 🔎
+        </h1>
+        <button
+          id="dark-mode-toggle"
+          class="p-3 bg-white dark:bg-slate-800 shadow-md border border-slate-200 dark:border-slate-700 rounded-xl hover:scale-110 transition-all flex items-center gap-2 flex-shrink-0"
+        >
+          <span id="theme-icon" class="text-xl">🌙</span>
+          <span
+            class="text-xs font-bold text-black dark:text-slate-400 uppercase tracking-wider"
+            >Mode</span
+          >
+        </button>
+      </div>
+
+      <!-- Search Card -->
+      <div class="bg-white dark:bg-slate-800 rounded-2xl shadow-lg p-8 mb-8">
+        <div class="flex items-center gap-3">
+          <input
+            id="searchInput"
+            class="flex-grow appearance-none bg-gray-50 dark:bg-slate-700 border border-gray-300 dark:border-slate-600 text-gray-800 dark:text-white px-4 py-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+            type="text"
+            placeholder="Search GitHub users..."
+            aria-label="Search GitHub Repositories"
+          />
+          <button
+            id="searchBtn"
+            class="bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white font-bold py-3 px-6 rounded-lg transition-all shadow-md hover:shadow-lg flex-shrink-0"
+          >
+            Search
+          </button>
+        </div>
+      </div>
+
+      <!-- User Profile Card -->
+      <div
+        id="userProfile"
+        class="bg-white dark:bg-slate-800 rounded-2xl shadow-lg p-8 hidden"
+      >
+        <!-- Profile Header -->
+        <div
+          class="flex flex-col md:flex-row gap-8 pb-8 border-b border-gray-200 dark:border-slate-700 mb-8"
+        >
+          <!-- Avatar -->
+          <div class="flex justify-center md:justify-start">
+            <img
+              id="profilePhoto"
+              src=""
+              alt="Profile"
+              class="w-40 h-40 rounded-full object-cover border-4 border-blue-500 shadow-lg"
+            />
+          </div>
+
+          <!-- Basic Info -->
+          <div class="flex-grow">
+            <h2
+              id="userName"
+              class="text-3xl font-bold text-gray-800 dark:text-white mb-1"
+            >
+              -
+            </h2>
+            <p
+              id="userUsername"
+              class="text-xl text-blue-500 font-semibold mb-4"
+            >
+              @-
+            </p>
+            <p
+              id="userBio"
+              class="text-gray-600 dark:text-gray-300 text-base leading-relaxed mb-6"
+            >
+              -
+            </p>
+
+            <!-- Additional Info -->
+            <div class="space-y-3">
+              <div class="flex items-center text-gray-700 dark:text-gray-300">
+                <span class="mr-3 text-xl">📍</span>
+                <p id="userLocation" class="text-sm">Not specified</p>
+              </div>
+              <div class="flex items-center text-gray-700 dark:text-gray-300">
+                <span class="mr-3 text-xl">📅</span>
+                <p id="userJoinDate" class="text-sm">-</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        
+        <!-- Stats Section -->
+        <div class="grid grid-cols-3 gap-4 mb-8">
+          <div
+            class="bg-gradient-to-br from-blue-50 to-blue-100 dark:from-slate-700 dark:to-slate-600 rounded-xl p-5 text-center"
+          >
+            <p
+              id="repoCount"
+              class="text-3xl font-bold text-blue-600 dark:text-blue-400"
+            >
+              0
+            </p>
+            <p
+              class="text-sm text-gray-600 dark:text-gray-300 font-medium mt-2"
+            >
+              Repositories
+            </p>
+          </div>
+          <div
+            class="bg-gradient-to-br from-green-50 to-green-100 dark:from-slate-700 dark:to-slate-600 rounded-xl p-5 text-center"
+          >
+            <p
+              id="followerCount"
+              class="text-3xl font-bold text-green-600 dark:text-green-400"
+            >
+              0
+            </p>
+            <p
+              class="text-sm text-gray-600 dark:text-gray-300 font-medium mt-2"
+            >
+              Followers
+            </p>
+          </div>
+          <div
+            class="bg-gradient-to-br from-purple-50 to-purple-100 dark:from-slate-700 dark:to-slate-600 rounded-xl p-5 text-center"
+          >
+            <p
+              id="followingCount"
+              class="text-3xl font-bold text-purple-600 dark:text-purple-400"
+            >
+              0
+            </p>
+            <p
+              class="text-sm text-gray-600 dark:text-gray-300 font-medium mt-2"
+            >
+              Following
+            </p>
+          </div>
+        </div>
+
+        <!-- Action Button -->
+        <a
+          id="githubLink"
+          href=""
+          target="_blank"
+          class="block w-full bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white font-bold py-3 px-6 rounded-lg text-center transition-all shadow-md hover:shadow-lg"
+        >
+          Visit GitHub Profile →
+        </a>
+      </div>
+
+      <!-- Skeleton Loading -->
+      <div
+        id="skeleton"
+        class="bg-white dark:bg-slate-800 rounded-2xl shadow-lg p-8 hidden"
+      >
+        <!-- Profile Header Skeleton -->
+        <div
+          class="flex flex-col md:flex-row gap-8 pb-8 border-b border-gray-200 dark:border-slate-700 mb-8"
+        >
+          <!-- Avatar Skeleton -->
+          <div class="flex justify-center md:justify-start">
+            <div class="skeleton skeleton-circle w-40 h-40"></div>
+          </div>
+
+          <!-- Basic Info Skeleton -->
+          <div class="flex-grow">
+            <div class="skeleton skeleton-text h-10 w-48 mb-3"></div>
+            <div class="skeleton skeleton-text h-7 w-32 mb-4"></div>
+            <div class="skeleton skeleton-text h-6 w-full mb-2"></div>
+            <div class="skeleton skeleton-text h-6 w-5/6 mb-6"></div>
+
+            <!-- Additional Info Skeleton -->
+            <div class="space-y-3">
+              <div class="skeleton skeleton-text h-5 w-40"></div>
+              <div class="skeleton skeleton-text h-5 w-48"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Stats Section Skeleton -->
+        <div class="grid grid-cols-3 gap-4 mb-8">
+          <div class="skeleton skeleton-card h-24 rounded-xl"></div>
+          <div class="skeleton skeleton-card h-24 rounded-xl"></div>
+          <div class="skeleton skeleton-card h-24 rounded-xl"></div>
+        </div>
+
+        <!-- Button Skeleton -->
+        <div class="skeleton skeleton-text h-12 w-full rounded-lg"></div>
+      </div>
+
+      <!-- Error Message -->
+      <div
+        id="errorMessage"
+        class="bg-red-50 dark:bg-red-900/30 border-l-4 border-red-500 p-4 rounded-lg hidden text-red-700 dark:text-red-200 text-center"
+      ></div>
+
+      <!-- Repositories Section Card -->
+      <div
+        id="reposContainer"
+        class="bg-white dark:bg-slate-800 rounded-2xl shadow-lg p-8 hidden mt-8"
+      >
+        <div class="flex items-center justify-between mb-6">
+          <h2 class="text-2xl font-bold text-gray-800 dark:text-white">Top Repositories</h2>
+          <span class="text-3xl">📚</span>
+        </div>
+        <div id="repoList" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+      </div>
+
+      <div></div>
+    </div>
+  </body>
+</html>
+<script src="asset/script.js"></script>
